@@ -1,0 +1,35 @@
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: CRMS
+    restart: always 
+    environment:
+      MYSQL_DATABASE: CRMS
+      MYSQL_ROOT_PASSWORD: Gsai
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - CRMS-net
+
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: CRMS-frontend
+    restart: always
+    ports:
+      - "80:80"
+    
+    networks:
+      - CRMS-net
+
+volumes:
+  db_data:
+
+networks:
+  CRMS-net:
+    driver: bridge
